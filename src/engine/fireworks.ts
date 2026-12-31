@@ -56,9 +56,9 @@ export function selectQualityProfile(inputs: QualityInputs): QualityProfile {
     return { tier, maxParticles: 1450, maxSparks: 260, dprCap: 2, particleScale: 1 };
   }
   if (tier === 'medium') {
-    return { tier, maxParticles: 820, maxSparks: 170, dprCap: 2, particleScale: 0.8 };
+    return { tier, maxParticles: 440, maxSparks: 96, dprCap: 1.5, particleScale: 0.72 };
   }
-  return { tier, maxParticles: 380, maxSparks: 80, dprCap: 1.5, particleScale: 0.58 };
+  return { tier, maxParticles: 220, maxSparks: 48, dprCap: 1.25, particleScale: 0.5 };
 }
 
 export interface FireworksOptions {

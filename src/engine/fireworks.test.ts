@@ -17,7 +17,11 @@ describe('selectQualityProfile', () => {
   });
 
   it('steps down on phones, coarse pointers and mid-range devices', () => {
-    expect(selectQualityProfile({ width: 390, coarsePointer: true }).tier).toBe('medium');
+    const phone = selectQualityProfile({ width: 390, coarsePointer: true });
+    expect(phone.tier).toBe('medium');
+    expect(phone.maxParticles).toBeLessThanOrEqual(450);
+    expect(phone.maxSparks).toBeLessThanOrEqual(100);
+    expect(phone.dprCap).toBe(1.5);
     expect(selectQualityProfile({ width: 768, coarsePointer: false }).tier).toBe('medium');
     expect(selectQualityProfile({ width: 1440, coarsePointer: false, cores: 4 }).tier).toBe('medium');
     expect(selectQualityProfile({ width: 1440, coarsePointer: false, deviceMemory: 4 }).tier).toBe(

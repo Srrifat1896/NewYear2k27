@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hello-2027.vercel.app/sitemap.xml
+Sitemap: https://new-year2k27.vercel.app/sitemap.xml

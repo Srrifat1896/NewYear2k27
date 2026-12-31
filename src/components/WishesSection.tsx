@@ -71,7 +71,7 @@ export function WishesSection({ reducedMotion, onNotify, onGenerated }: WishesSe
   const baseHref = useMemo(
     () =>
       typeof window === 'undefined'
-        ? 'https://hello-2027.vercel.app/'
+        ? 'https://new-year2k27.vercel.app/'
         : `${window.location.origin}${window.location.pathname}`,
     [],
   );

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_TEMPLATE, NAME_MAX_LENGTH } from './greetings';
 import { buildShareUrl, buildWhatsAppUrl, parseShareParams } from './share';
 
-const BASE = 'https://hello-2027.vercel.app/';
+const BASE = 'https://new-year2k27.vercel.app/';
 
 describe('parseShareParams', () => {
   it('returns clean defaults for an empty query string', () => {
@@ -128,7 +128,7 @@ describe('buildShareUrl', () => {
 
 describe('buildWhatsAppUrl', () => {
   it('encodes the full message for wa.me', () => {
-    const text = 'Dear Ayesha, Happy New Year 2027! ✨\nhttps://hello-2027.vercel.app/?to=Ayesha';
+    const text = 'Dear Ayesha, Happy New Year 2027! ✨\nhttps://new-year2k27.vercel.app/?to=Ayesha';
     const url = buildWhatsAppUrl(text);
     expect(url.startsWith('https://wa.me/?text=')).toBe(true);
     expect(url).toBe(`https://wa.me/?text=${encodeURIComponent(text)}`);

@@ -104,7 +104,7 @@ function selectConfettiProfile(reducedMotion: boolean): ConfettiProfile {
   const coarse = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches;
 
   if (coarse || width < 900 || cores <= 4 || memory <= 4) {
-    return { maxPieces: 190, scale: 0.82, showerRate: 19 };
+    return { maxPieces: 140, scale: 0.74, showerRate: 14 };
   }
   return { maxPieces: 280, scale: 1, showerRate: 27 };
 }

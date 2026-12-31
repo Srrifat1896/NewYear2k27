@@ -184,9 +184,9 @@ vercel --prod   # production deployment
 | --- | --- | --- |
 | `VITE_ENABLE_TIME_TRAVEL` | `false` | Set to `true` on a preview deployment to allow `?testIn=` / `?testDate=` testing there. Leave unset/false in production. |
 
-### Before going live: replace the placeholder domain
+### Canonical deployment domain
 
-The project uses **`https://hello-2027.vercel.app/`** as the canonical origin placeholder. After Vercel assigns your final domain, update it in:
+The canonical origin is **`https://new-year2k27.vercel.app/`**. If you change the production domain, update it in:
 
 1. `index.html` — `<link rel="canonical">`, `og:url`, `og:image`, `twitter:image`, JSON-LD `url`/`VirtualLocation`.
 2. `public/robots.txt` — `Sitemap:` URL.
