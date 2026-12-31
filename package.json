@@ -1,0 +1,35 @@
+{
+  "name": "hello-2027",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Hello 2027 — a live, interactive New Year celebration with real-time Canvas fireworks and confetti.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts",
+    "test:e2e": "node e2e/celebration.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/bodoni-moda": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "framer-motion": "^15.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

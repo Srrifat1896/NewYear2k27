@@ -1,0 +1,23 @@
+{
+  "name": "Hello 2027 — New Year Celebration",
+  "short_name": "Hello 2027",
+  "description": "A live New Year countdown to midnight in Dhaka, interactive Canvas fireworks and confetti, and personalised wishes you can share.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050411",
+  "theme_color": "#050411",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
