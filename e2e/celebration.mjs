@@ -219,7 +219,14 @@ if (!firstResponse || !firstResponse.ok()) {
     page.getByRole('button', { name: /WhatsApp/i }).click(),
   ]);
   const waUrl = popup.url();
-  check('WhatsApp button opens WhatsApp with encoded greeting', /^https:\/\/(wa\.me\/\?text=|api\.whatsapp\.com\/send\/\?text=)/.test(waUrl) && new URL(waUrl).searchParams.get('text').includes('Dear Ayesha Rahman,'), waUrl);
+  const whatsAppText = new URL(waUrl).searchParams.get('text') || '';
+  const whatsAppWishUrl = new URL(whatsAppText);
+  check('WhatsApp button opens with only a personalized wish-preview link',
+    /^https:\/\/(wa\.me\/\?text=|api\.whatsapp\.com\/send\/\?text=)/.test(waUrl) &&
+      whatsAppWishUrl.pathname === '/api/wish' &&
+      whatsAppWishUrl.searchParams.get('to') === 'Ayesha Rahman' &&
+      !whatsAppText.includes('Dear Ayesha Rahman,'),
+    waUrl);
   await popup.close();
 
   // Native share fallback -> copies combined message
@@ -296,13 +303,14 @@ if (!firstResponse || !firstResponse.ok()) {
   check('Resume clears paused state', (await page.locator('.app.is-paused').count()) === 0);
 
   // Sound
-  await page.getByRole('button', { name: /Turn on celebration sound/i }).click();
-  await page.waitForTimeout(350);
   const soundPressed = await page.locator('.header-controls .control-pill').first().getAttribute('aria-pressed');
-  check('Sound toggle activates audio state', soundPressed === 'true', soundPressed);
+  check('Sound is enabled by default', soundPressed === 'true', soundPressed);
   await page.getByRole('button', { name: /Mute celebration sound/i }).click();
   await page.waitForTimeout(200);
   check('Sound toggle mutes again', (await page.locator('.header-controls .control-pill').first().getAttribute('aria-pressed')) === 'false');
+  await page.getByRole('button', { name: /Turn on celebration sound/i }).click();
+  await page.waitForTimeout(200);
+  check('Sound toggle turns on again', (await page.locator('.header-controls .control-pill').first().getAttribute('aria-pressed')) === 'true');
 
   // Celebration mode
   await page.locator('.mode-card').click();

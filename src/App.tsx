@@ -102,7 +102,7 @@ export default function App() {
   const reducedMotion = prefersReducedMotion === true;
 
   const [paused, setPaused] = useState(false);
-  const [soundOn, setSoundOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
   const [intensity, setIntensity] = useState<Intensity>('festive');
   const [celebrationMode, setCelebrationMode] = useState(false);
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -149,6 +149,30 @@ export default function App() {
       if (soundRef.current === sound) soundRef.current = null;
     };
   }, []);
+
+  // Browsers require a user gesture before Web Audio can play. Sound is on by
+  // default and unlocks on the first tap or key press anywhere on the page.
+  useEffect(() => {
+    if (!soundOn) return;
+
+    const unlockSound = (event: Event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('[data-sound-toggle]')) return;
+
+      window.removeEventListener('pointerdown', unlockSound, true);
+      window.removeEventListener('keydown', unlockSound, true);
+      void soundRef.current?.setEnabled(true).then((enabled) => {
+        if (!enabled) setSoundOn(false);
+      });
+    };
+
+    window.addEventListener('pointerdown', unlockSound, true);
+    window.addEventListener('keydown', unlockSound, true);
+    return () => {
+      window.removeEventListener('pointerdown', unlockSound, true);
+      window.removeEventListener('keydown', unlockSound, true);
+    };
+  }, [soundOn]);
 
   useEffect(() => {
     const fireworksCanvas = fireworksCanvasRef.current;

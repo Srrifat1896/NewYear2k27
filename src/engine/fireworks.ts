@@ -122,7 +122,7 @@ const FRAME_MS = 1000 / 60;
 
 const BASE_INTERVALS: Record<Intensity, readonly [number, number]> = {
   gentle: [1900, 3100],
-  festive: [1000, 1850],
+  festive: [650, 1100],
   spectacular: [520, 1000],
 };
 

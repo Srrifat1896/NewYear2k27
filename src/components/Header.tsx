@@ -60,6 +60,7 @@ export function Header({ paused, soundOn, onTogglePause, onToggleSound }: Header
           <button
             type="button"
             className={cn('control-pill', soundOn && 'is-active')}
+            data-sound-toggle
             onClick={onToggleSound}
             aria-pressed={soundOn}
             aria-label={soundOn ? 'Mute celebration sound' : 'Turn on celebration sound'}

@@ -244,6 +244,17 @@ canvas {
   inset: 0;
 }
 
+.backdrop-moon {
+  position: absolute;
+  top: clamp(96px, 14vh, 168px);
+  right: clamp(24px, 13vw, 190px);
+  width: clamp(64px, 8vw, 112px);
+  height: auto;
+  overflow: visible;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 12px rgba(255, 226, 171, 0.45)) drop-shadow(0 0 38px rgba(255, 186, 133, 0.18));
+}
+
 .star {
   position: absolute;
   border-radius: 50%;

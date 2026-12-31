@@ -299,6 +299,7 @@ export function CelebrationSection({
                 <button
                   type="button"
                   className={cn('sky-control', soundOn && 'is-active')}
+                  data-sound-toggle
                   onClick={onToggleSound}
                   aria-pressed={soundOn}
                 >
@@ -318,7 +319,7 @@ export function CelebrationSection({
 
               <p className="console__sound-note">
                 {soundOn
-                  ? 'Synthesized launch whooshes and booms are on.'
+                  ? 'Sound is on and starts after your first tap or key press.'
                   : 'Sound stays silent until you turn it on.'}
               </p>
             </div>

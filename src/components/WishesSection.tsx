@@ -85,6 +85,10 @@ export function WishesSection({ reducedMotion, onNotify, onGenerated }: WishesSe
     () => buildShareUrl(baseHref, { to, from, template: templateId }),
     [baseHref, to, from, templateId],
   );
+  const whatsAppShareUrl = useMemo(
+    () => buildShareUrl(new URL('/api/wish', baseHref).toString(), { to, from, template: templateId }, ''),
+    [baseHref, to, from, templateId],
+  );
   const shareMessage = `${greeting.shareText}\n\n${shareUrl}`;
   const nativeShareSupported = useMemo(() => isNativeShareSupported(), []);
   const arrivedPersonalized = initial.hasPersonalization && Boolean(initial.to) && generated;
@@ -198,7 +202,7 @@ export function WishesSection({ reducedMotion, onNotify, onGenerated }: WishesSe
   };
 
   const handleWhatsApp = () => {
-    window.open(buildWhatsAppUrl(shareMessage), '_blank', 'noopener,noreferrer');
+    window.open(buildWhatsAppUrl(whatsAppShareUrl), '_blank', 'noopener,noreferrer');
     onNotify('Opening WhatsApp with your wish…');
   };
 

@@ -31,7 +31,7 @@ function createSeededRandom(seed: number): () => number {
 
 function createStars(): Star[] {
   const random = createSeededRandom(20270101);
-  return Array.from({ length: 68 }, (_, index) => {
+  return Array.from({ length: 88 }, (_, index) => {
     const bright = index % 11 === 0;
     return {
       left: random() * 100,
@@ -105,6 +105,20 @@ export function Backdrop() {
           />
         ))}
       </div>
+
+      <svg className="backdrop-moon" viewBox="0 0 120 120" focusable="false">
+        <defs>
+          <radialGradient id="moon-surface" cx="35%" cy="28%" r="78%">
+            <stop offset="0" stopColor="#fff9e5" />
+            <stop offset="0.72" stopColor="#ffe7ad" />
+            <stop offset="1" stopColor="#f4bd79" />
+          </radialGradient>
+        </defs>
+        <path d="M 88 12 A 46 46 0 1 0 108 91 A 38 38 0 0 1 88 12 Z" fill="url(#moon-surface)" />
+        <circle cx="42" cy="42" r="3" fill="#e4bc82" opacity=".55" />
+        <circle cx="32" cy="68" r="2" fill="#e4bc82" opacity=".45" />
+        <circle cx="51" cy="82" r="2.5" fill="#e4bc82" opacity=".4" />
+      </svg>
 
       <div className="backdrop-horizon" />
 
